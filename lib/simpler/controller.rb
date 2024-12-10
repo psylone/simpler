@@ -1,4 +1,5 @@
 require_relative 'view'
+require 'rack'
 
 module Simpler
   class Controller
@@ -15,7 +16,7 @@ module Simpler
       @request.env['simpler.controller'] = self
       @request.env['simpler.action'] = action
 
-      set_default_headers
+      set_headers
       send(action)
       write_response
 
@@ -28,7 +29,7 @@ module Simpler
       self.class.name.match('(?<name>.+)Controller')[:name].downcase
     end
 
-    def set_default_headers
+    def set_headers
       @response['Content-Type'] = 'text/html'
     end
 
