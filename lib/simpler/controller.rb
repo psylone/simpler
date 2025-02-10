@@ -1,4 +1,5 @@
 require_relative 'view'
+require 'rack'
 
 module Simpler
   class Controller
@@ -9,6 +10,7 @@ module Simpler
       @name = extract_name
       @request = Rack::Request.new(env)
       @response = Rack::Response.new
+      @route_params = env["simpler.route_params"] || {}
     end
 
     def make_response(action)
@@ -39,16 +41,33 @@ module Simpler
     end
 
     def render_body
-      View.new(@request.env).render(binding)
+      if @request.env["simpler.plain_text"]
+        @response["Content-Type"] = "text/plain"
+        @request.env["simpler.plain_text"]
+      else
+        View.new(@request.env).render(binding)
+      end
     end
 
     def params
-      @request.params
+      @route_params || {}
+      @request.params.merge(@route_params)
     end
 
-    def render(template)
-      @request.env['simpler.template'] = template
+    def render(template = nil, plain = nil)
+      if plain
+        @request.env['simpler.plain_text'] = plain
+      else
+        @request.env['simpler.template'] = template
+      end
     end
 
+    def status(status_code)
+      @response.status = status_code
+    end
+
+    def headers
+      @response
+    end
   end
 end
