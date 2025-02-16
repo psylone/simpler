@@ -1,0 +1,42 @@
+I, [2025-02-16T18:36:29.426511 #14408]  INFO -- : Request: GET: /tests
+I, [2025-02-16T18:36:29.426790 #14408]  INFO -- : Handler: TestsController#index
+I, [2025-02-16T18:36:29.426902 #14408]  INFO -- : Params: {}
+I, [2025-02-16T18:36:29.427001 #14408]  INFO -- : Response: 201 [] 
+I, [2025-02-16T18:36:58.473860 #14408]  INFO -- : Request: GET: /tests/1
+I, [2025-02-16T18:36:58.474084 #14408]  INFO -- : Handler: TestsController#show
+I, [2025-02-16T18:36:58.474233 #14408]  INFO -- : Params: {:id=>"1"}
+I, [2025-02-16T18:36:58.474429 #14408]  INFO -- : Response: 201 [] 
+I, [2025-02-16T18:37:07.727976 #14408]  INFO -- : Request: GET: /tests/3
+I, [2025-02-16T18:37:07.728232 #14408]  INFO -- : Handler: TestsController#show
+I, [2025-02-16T18:37:07.728393 #14408]  INFO -- : Params: {:id=>"3"}
+I, [2025-02-16T18:37:07.729448 #14408]  INFO -- : Response: 201 [] 
+I, [2025-02-16T18:41:36.928456 #4808]  INFO -- : Request: GET: /tests/3
+I, [2025-02-16T18:41:36.928659 #4808]  INFO -- : Handler: TestsController#show
+I, [2025-02-16T18:41:36.928755 #4808]  INFO -- : Params: {:id=>"3"}
+I, [2025-02-16T18:41:36.928836 #4808]  INFO -- : Response: 201 [] 
+I, [2025-02-16T18:41:50.900831 #4808]  INFO -- : Request: GET: /tests/5
+I, [2025-02-16T18:41:50.901003 #4808]  INFO -- : Handler: TestsController#show
+I, [2025-02-16T18:41:50.901134 #4808]  INFO -- : Params: {:id=>"5"}
+I, [2025-02-16T18:41:50.901255 #4808]  INFO -- : Response: 201 [] 
+I, [2025-02-16T18:45:52.924848 #6556]  INFO -- : Request: GET: /tests/
+I, [2025-02-16T18:45:52.925087 #6556]  INFO -- : Handler: TestsController#index
+I, [2025-02-16T18:45:52.925187 #6556]  INFO -- : Params: {}
+I, [2025-02-16T18:45:52.925270 #6556]  INFO -- : Response: 201 [] 
+I, [2025-02-16T18:45:55.897659 #6556]  INFO -- : Request: GET: /tests/
+I, [2025-02-16T18:45:55.897931 #6556]  INFO -- : Handler: TestsController#index
+I, [2025-02-16T18:45:55.898103 #6556]  INFO -- : Params: {}
+I, [2025-02-16T18:45:55.898247 #6556]  INFO -- : Response: 201 [] 
+I, [2025-02-16T19:11:18.053738 #13264]  INFO -- : Request: GET: /tests/
+I, [2025-02-16T19:11:18.053989 #13264]  INFO -- : Handler: TestsController#index
+I, [2025-02-16T19:11:18.054105 #13264]  INFO -- : Params: {}
+I, [2025-02-16T19:11:18.054228 #13264]  INFO -- : Response: 201 [] tests/index.html.erb
+I, [2025-02-16T19:11:18.111282 #13264]  INFO -- : Request: GET: /favicon.ico
+I, [2025-02-16T19:11:18.111790 #13264]  INFO -- : Response: 404 [] 
+I, [2025-02-16T19:11:21.467840 #13264]  INFO -- : Request: GET: /tests/4
+I, [2025-02-16T19:11:21.467980 #13264]  INFO -- : Handler: TestsController#show
+I, [2025-02-16T19:11:21.468074 #13264]  INFO -- : Params: {:id=>"4"}
+I, [2025-02-16T19:11:21.468154 #13264]  INFO -- : Response: 201 [] tests/show.html.erb
+I, [2025-02-16T19:11:26.129551 #13264]  INFO -- : Request: GET: /tests/2
+I, [2025-02-16T19:11:26.129729 #13264]  INFO -- : Handler: TestsController#show
+I, [2025-02-16T19:11:26.129882 #13264]  INFO -- : Params: {:id=>"2"}
+I, [2025-02-16T19:11:26.130012 #13264]  INFO -- : Response: 201 [] tests/show.html.erb
