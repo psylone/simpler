@@ -28,7 +28,15 @@ module Simpler
 
     def call(env)
       route = @router.route_for(env)
+
+      return [404, {'Content-Type' => 'text/plain'}, ['Path not found']] unless route
+
+      env['simpler.key_path_param'] = route.path_param if route.path_param
+
+      @router.set_value_path_param(env, route.path) if route.path_param
+
       controller = route.controller.new(env)
+
       action = route.action
 
       make_response(controller, action)

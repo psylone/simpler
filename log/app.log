@@ -1,0 +1,13 @@
+# Logfile created on 2025-04-19 23:25:38 +0300 by logger.rb/v1.7.0
+I, [2025-04-19T23:25:42.834972 #21015]  INFO -- : 
+Request: GET /tests/100
+Handler: TestsController#index
+Parameters: {"id"=>"100"}
+Response: 200 text/html tests/index
+
+I, [2025-04-19T23:31:39.878967 #21788]  INFO -- : 
+Request: GET /tests/100
+Handler: TestsController#index
+Parameters: {"id"=>"100"}
+Response: 200 [text/html] tests/index
+
