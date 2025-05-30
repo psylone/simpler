@@ -1,3 +1,4 @@
+require 'rack'
 require 'yaml'
 require 'singleton'
 require 'sequel'

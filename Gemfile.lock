@@ -1,0 +1,29 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    bigdecimal (3.2.0)
+    nio4r (2.7.4)
+    puma (6.6.0)
+      nio4r (~> 2.0)
+    rack (3.1.15)
+    rackup (2.2.1)
+      rack (>= 3)
+    sequel (5.92.0)
+      bigdecimal
+    sqlite3 (1.7.3-arm64-darwin)
+
+PLATFORMS
+  arm64-darwin-24
+
+DEPENDENCIES
+  puma
+  rack
+  rackup
+  sequel
+  sqlite3
+
+RUBY VERSION
+   ruby 3.3.3p89
+
+BUNDLED WITH
+   2.6.9
