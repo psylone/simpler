@@ -1,9 +1,10 @@
+# frozen_string_literal: true
+
 require 'json'
 require_relative 'view'
 
 module Simpler
   class Controller
-
     attr_reader :name, :request, :response
 
     def initialize(env)
@@ -92,6 +93,5 @@ module Simpler
         raise ArgumentError, "Invalid argument for render: #{options.inspect}"
       end
     end
-
   end
 end
