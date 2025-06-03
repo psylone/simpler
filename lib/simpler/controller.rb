@@ -76,6 +76,7 @@ module Simpler
       when String, Symbol
         @env['simpler.template'] = options.to_s
       when Hash
+        @response.status = options.delete(:status) if options.key?(:status)
         if options[:plain]
           @env['simpler.plain'] = options[:plain].to_s
         elsif options[:json]

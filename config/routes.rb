@@ -1,5 +1,5 @@
 Simpler.application.routes do
   get '/tests', 'tests#index'
-  get '/tests/json', 'tests#json'
+  get '/tests/plain', 'tests#plain'
   post '/tests', 'tests#create'
 end

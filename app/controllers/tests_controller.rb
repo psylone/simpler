@@ -5,10 +5,10 @@ class TestsController < Simpler::Controller
   end
 
   def create
-    render plain: "Plain text response"
+    render json: { message: 'Created successfully' }, status: 201
   end
 
-  def json
-    render json: { status: 'ok', time: Time.now }
+  def plain
+    render plain: "Time.now: #{Time.now}\n"
   end
 end
