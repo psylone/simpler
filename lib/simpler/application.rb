@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'rack'
 require 'yaml'
 require 'singleton'
@@ -7,7 +9,6 @@ require_relative 'controller'
 
 module Simpler
   class Application
-
     include Singleton
 
     attr_reader :db
@@ -29,10 +30,13 @@ module Simpler
 
     def call(env)
       route = @router.route_for(env)
-      controller = route.controller.new(env)
-      action = route.action
-
-      make_response(controller, action)
+      if route.nil?
+        not_found_response
+      else
+        controller = route.controller.new(env)
+        action = route.action
+        make_response(controller, action)
+      end
     end
 
     private
@@ -51,9 +55,20 @@ module Simpler
       @db = Sequel.connect(database_config)
     end
 
+    def not_found_response
+      build_error_response(404, 'Not Found')
+    end
+
+    def build_error_response(status, body)
+      Rack::Response.new do |res|
+        res.status = status
+        res['Content-Type'] = 'text/plain'
+        res.write(body)
+      end.finish
+    end
+
     def make_response(controller, action)
       controller.make_response(action)
     end
-
   end
 end
