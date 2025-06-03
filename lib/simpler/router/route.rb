@@ -11,8 +11,8 @@ module Simpler
         @action = action
       end
 
-      def match?(method, path)
-        @method == method && path.match(@path)
+      def match?(method, request_path)
+        @method == method && request_path == @path
       end
 
     end
