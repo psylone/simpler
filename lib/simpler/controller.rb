@@ -24,6 +24,10 @@ module Simpler
       @response.finish
     end
 
+    def headers
+      @response.headers
+    end
+
     private
 
     def extract_name

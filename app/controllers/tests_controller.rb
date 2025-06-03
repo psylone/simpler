@@ -9,6 +9,7 @@ class TestsController < Simpler::Controller
   end
 
   def plain
+    headers['X-Time-Header'] = Time.now.to_s
     render plain: "Time.now: #{Time.now}\n"
   end
 end
