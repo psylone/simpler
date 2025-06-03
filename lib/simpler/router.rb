@@ -20,15 +20,18 @@ module Simpler
       method = env['REQUEST_METHOD'].downcase.to_sym
       path = env['PATH_INFO']
 
-      @routes.find { |route| route.match?(method, path) }
+      route = @routes.find { |r| r.match?(method, path) }
+      return unless route
+
+      env['simpler.route_params'] = route.extract_params(path)
+      route
     end
 
     private
 
     def add_route(method, path, route_point)
-      route_point = route_point.split('#')
-      controller = controller_from_string(route_point[0])
-      action = route_point[1]
+      controller_name, action = route_point.split('#')
+      controller = controller_from_string(controller_name)
       route = Route.new(method, path, controller, action)
 
       @routes.push(route)

@@ -73,7 +73,12 @@ module Simpler
     end
 
     def params
-      @request.params
+      return @params if @params
+
+      @params = @request.params.transform_keys(&:to_sym)
+      route_params = @env['simpler.route_params']&.transform_keys(&:to_sym)
+      @params.merge!(route_params) if route_params
+      @params
     end
 
     def render(options)

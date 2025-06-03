@@ -13,4 +13,9 @@ class TestsController < Simpler::Controller
     headers['X-Time-Header'] = Time.now.to_s
     render plain: "Time.now: #{Time.now}\n"
   end
+
+  def show
+    @test_id = params[:id]
+    render plain: "Test ID: #{@test_id}"
+  end
 end
