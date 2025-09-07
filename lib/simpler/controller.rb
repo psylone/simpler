@@ -43,11 +43,26 @@ module Simpler
     end
 
     def params
+      add_id_params
       @request.params
+    end
+
+    def add_id_params
+      path_parts = @request.env['REQUEST_PATH'].split('/')
+      @request.params[:id] = path_parts.last if path_parts.last[/^\d+$/]
+    end
+
+    def status(code)
+      @response.status = code
+    end
+
+    def headers
+      @response.headers
     end
 
     def render(template)
       @request.env['simpler.template'] = template
+      @request.env['simpler.template_format'] = template_format
     end
 
   end
