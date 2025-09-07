@@ -28,6 +28,9 @@ module Simpler
 
     def call(env)
       route = @router.route_for(env)
+
+      return url_not_found unless route
+
       controller = route.controller.new(env)
       action = route.action
 
@@ -37,7 +40,7 @@ module Simpler
     private
 
     def require_app
-      Dir["#{Simpler.root}/app/**/*.rb"].each { |file| require file }
+      Dir["#{Simpler.root}/app/**/*.rb"].sort.each { |file| require file }
     end
 
     def require_routes
@@ -54,5 +57,8 @@ module Simpler
       controller.make_response(action)
     end
 
+    def url_not_found
+      [404, { 'Content-Type' => 'text/plain' }, ["Error: URL not found\n"]]
+    end
   end
 end
