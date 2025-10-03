@@ -22,9 +22,13 @@ module Simpler
 
       @response.finish
     end
-    
+
     def status(code)
       @response.status = code
+    end
+    
+    def headers
+      @response.headers
     end
     
     private

@@ -7,12 +7,15 @@ class TestsController < Simpler::Controller
 
   # curl.exe -X POST http://localhost:9292/tests
   def create
+    headers['Content-Type'] = 'text/plain'
+    headers['X-Custom-Header'] = 'SimplerFramework'
     status 201 # В логах будет статус 201, если не указать status то будет дефольтный 200-й
     render plain: "Test created successfully!"
   end
 
   # Для проверки plain. GET /tests/plain
   def plain
+    headers['Content-Type'] = 'text/plain; charset=utf-8'
     render plain: "Plain text response"
   end
 
