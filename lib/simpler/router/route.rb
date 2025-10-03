@@ -1,4 +1,3 @@
-require 'pry'
 module Simpler
   class Router
     class Route
@@ -14,7 +13,6 @@ module Simpler
 
       def match?(method, path)
         @method == method && @path == path
-        binding.pry
       end
 
     end

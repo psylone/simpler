@@ -1,6 +1,6 @@
 require_relative 'view'
 require_relative 'response_renderer'
-require 'pry'
+
 module Simpler
   class Controller
     attr_reader :name, :request, :response
@@ -21,7 +21,6 @@ module Simpler
       write_response
 
       @response.finish
-      binding.pry
     end
 
     private
@@ -42,7 +41,6 @@ module Simpler
       end
       
       @response.write(body)
-      binding.pry
     end
 
     def params
