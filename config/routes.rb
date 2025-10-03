@@ -3,4 +3,5 @@ Simpler.application.routes do
   post '/tests', 'tests#create'
   get '/tests/plain', 'tests#plain'
   get '/tests/json', 'tests#json'
+  get '/tests/server_error', 'tests#server_error'
 end
