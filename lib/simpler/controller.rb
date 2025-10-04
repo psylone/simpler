@@ -52,7 +52,20 @@ module Simpler
     end
 
     def params
-      @request.params
+      request_params = @request.params || {}
+      route_params = @env['simpler.route_params'] || {}
+      
+      converted_route_params = route_params.transform_values do |value|
+        if value.is_a?(String) && value.match?(/^\d+$/)
+          # Переводим в integer, т.к Sequel ожидает integer
+          # Если не перевести то получим Sequel::Error: Invalid filter expression: "1"
+          value.to_i
+        else
+          value
+        end
+      end
+      
+      request_params.merge(converted_route_params)
     end
 
     def render(options)

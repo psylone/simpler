@@ -18,8 +18,14 @@ module Simpler
     def route_for(env)
       path = env['PATH_INFO']
       method = env['REQUEST_METHOD'].downcase.to_sym
+      route = @routes.find { |route| route.match?(method, path) } # Найдем подходящий маршрут
       
-      @routes.find { |route| route.match?(method, path) }
+      if route
+        params = route.extract_params(path) # Извлекаем параметры из найденного маршрута
+        env['simpler.route_params'] = params
+      end
+      
+      route
     end
 
     private

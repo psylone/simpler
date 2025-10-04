@@ -1,3 +1,4 @@
+require 'pry'
 class TestsController < Simpler::Controller
 
   # HTML (шаблон). GET /tests 
@@ -27,5 +28,16 @@ class TestsController < Simpler::Controller
   def server_error
     status 500 # В логах будет статус 500
     render json: { error: "Internal server error", code: 500 }
+  end
+  
+  def show
+    test_id = params[:id]
+    @test = Test.all.find {|t| t.id == test_id }
+    
+    if @test
+      render json: {message: "Test with id #{test_id} is found! #{@test.title} - #{@test.level} "}
+    else
+      render json: {error: "Test with id #{test_id} is not found"}
+    end
   end
 end
