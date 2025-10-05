@@ -1,0 +1,21 @@
+# Logfile created on 2025-10-05 20:57:29 +0300 by logger.rb/v1.7.0
+I, [2025-10-05T20:57:43.079197 #29144]  INFO -- : Request: GET /tests/1
+I, [2025-10-05T20:57:43.079329 #29144]  INFO -- : Handler: TestsController#show
+I, [2025-10-05T20:57:43.079394 #29144]  INFO -- : Parameters: {:id=>"1"}
+I, [2025-10-05T20:57:43.079452 #29144]  INFO -- : Response: 200 OK [application/json]
+I, [2025-10-05T20:57:51.627036 #29144]  INFO -- : Request: GET /tests
+I, [2025-10-05T20:57:51.627132 #29144]  INFO -- : Handler: TestsController#index
+I, [2025-10-05T20:57:51.627185 #29144]  INFO -- : Parameters: {}
+I, [2025-10-05T20:57:51.627234 #29144]  INFO -- : Response: 200 OK [text/html]
+I, [2025-10-05T20:57:55.587605 #29144]  INFO -- : Request: GET /tests/json
+I, [2025-10-05T20:57:55.587877 #29144]  INFO -- : Handler: TestsController#json
+I, [2025-10-05T20:57:55.587930 #29144]  INFO -- : Parameters: {}
+I, [2025-10-05T20:57:55.587973 #29144]  INFO -- : Response: 200 OK [application/json]
+I, [2025-10-05T20:58:01.923058 #29144]  INFO -- : Request: GET /tests/plain
+I, [2025-10-05T20:58:01.923272 #29144]  INFO -- : Handler: TestsController#plain
+I, [2025-10-05T20:58:01.923364 #29144]  INFO -- : Parameters: {}
+I, [2025-10-05T20:58:01.923446 #29144]  INFO -- : Response: 200 OK [text/plain]
+I, [2025-10-05T20:58:06.054542 #29144]  INFO -- : Request: GET /tests/server_error
+I, [2025-10-05T20:58:06.054698 #29144]  INFO -- : Handler: TestsController#server_error
+I, [2025-10-05T20:58:06.054784 #29144]  INFO -- : Parameters: {}
+I, [2025-10-05T20:58:06.054865 #29144]  INFO -- : Response: 500 Internal Server Error [application/json]
