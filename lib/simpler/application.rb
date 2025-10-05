@@ -28,6 +28,10 @@ module Simpler
 
     def call(env)
       route = @router.route_for(env)
+      # Если маршрут не найден то выдаём клиенту ошибку 404
+      unless route
+        return [404, {'Content-Type' => 'text/plain'}, [' 404 Not Found']]
+      end
       controller = route.controller.new(env)
       action = route.action
 
