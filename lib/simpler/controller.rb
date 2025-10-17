@@ -33,7 +33,11 @@ module Simpler
     end
 
     def write_response
-      body = render_body
+      body = if @render_options&.key?(:plain)
+              @render_options[:plain]
+            else
+              render_body
+            end
 
       @response.write(body)
     end
@@ -46,9 +50,15 @@ module Simpler
       @request.params
     end
 
-    def render(template)
-      @request.env['simpler.template'] = template
+    def render(options)
+      case options
+      when String, Symbol
+        @request.env['simpler.template'] = options.to_s
+      when Hash
+        @render_options = options
+      end
     end
+
 
   end
 end
