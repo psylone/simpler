@@ -1,6 +1,8 @@
 require 'yaml'
 require 'singleton'
 require 'sequel'
+require 'rack'
+
 require_relative 'router'
 require_relative 'controller'
 
