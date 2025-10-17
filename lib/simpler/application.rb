@@ -28,6 +28,13 @@ module Simpler
 
     def call(env)
       route = @router.route_for(env)
+
+      unless route
+        return [404, { 'content-type' => 'text/plain' }, ["Route not found"]]
+      end
+
+      env['simpler.route_params'] = route.route_params
+
       controller = route.controller.new(env)
       action = route.action
 

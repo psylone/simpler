@@ -41,7 +41,7 @@ module Simpler
     end
 
     def params
-      @request.params
+      @request.params.merge(@request.env['simpler.route_params'] || {})
     end
 
     private
@@ -51,7 +51,7 @@ module Simpler
     end
 
     def set_default_headers
-      @response['Content-Type'] ||= 'text/html'
+      @response['content-type'] ||= 'text/html'
       @response.status ||= 200
     end
 
